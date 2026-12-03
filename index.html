@@ -106,6 +106,324 @@
     <p><b>Don’t feel rushed.</b> The timer is only so we can see how long it normally takes. Take your time and search in another tab or on your phone.</p>
     <p class="muted small">The timer starts when you press the button. Come back to this tab when you’ve found something, or when you’d normally give up.</p>
     <div id="recBox">
+      <label class="consent"><input type="checkbox" id="recOpt"><span><b>Optional:</b> record my screen while I search, so the team can see where I looked. Your browser will ask what to share; pick the window or tab you’ll search in. Close anything private first. The video is sent to our team along with your answers when you press Submit (you can opt out at the end).</span></label>
+      <p class="muted small" id="recNote"></p>
+    </div>
+    <div class="row"><button class="ghost back">Back</button><button class="go" id="b2">Start the timer</button></div>
+  </section>
+
+  <!-- 3. Timer -->
+  <section class="card step hidden" data-step="3">
+    <p class="timer-note muted">Timer running</p>
+    <div class="timer" id="clock">0:00</div>
+    <p class="timer-note small muted">Keep this tab open. Search anywhere you normally would, at your own pace.</p>
+    <p class="timer-note small" id="recStatus"></p>
+    <div class="task small" style="font-size:17px">Find <b>one internship that fits your field</b> and <b>the first step to apply</b>.</div>
+    <div class="btns"><button class="go" id="found">I found one</button><button class="stop" id="gaveup">I’d give up here</button></div>
+  </section>
+
+  <!-- 4. Task 1 report -->
+  <section class="card step hidden" data-step="4">
+    <h2 id="t1title">What did you find?</h2>
+    <div id="foundFields">
+      <label class="q" for="what">The opportunity <span class="hint">(name or link)</span></label>
+      <input type="text" id="what" maxlength="300">
+      <label class="q" for="firststep">The first step to apply <span class="hint">(e.g. send a portfolio by Jan 15)</span></label>
+      <input type="text" id="firststep" maxlength="300">
+    </div>
+    <label class="q">Where did you look? <span class="hint">(check all)</span></label>
+    <div class="opts" id="where">
+      <label><input type="checkbox" value="CHE or Cornell career website">CHE or Cornell career website</label>
+      <label><input type="checkbox" value="Handshake">Handshake</label>
+      <label><input type="checkbox" value="Career emails or newsletters">Career emails or newsletters</label>
+      <label><input type="checkbox" value="Career guides or boards">Career guides or boards</label>
+      <label><input type="checkbox" value="LinkedIn or job sites">LinkedIn or job sites</label>
+      <label><input type="checkbox" value="Messaged a professor, advisor or friend">Messaged a professor, advisor or friend</label>
+      <label><input type="checkbox" value="Company websites">Company websites</label>
+      <label><input type="checkbox" value="AI tool">An AI tool</label>
+      <label><input type="checkbox" value="Other">Other</label>
+    </div>
+    <label class="q">How hard was that?</label>
+    <div class="opts scale" id="hard">
+      <label><input type="radio" name="hard" value="1">1</label><label><input type="radio" name="hard" value="2">2</label><label><input type="radio" name="hard" value="3">3</label><label><input type="radio" name="hard" value="4">4</label><label><input type="radio" name="hard" value="5">5</label>
+    </div>
+    <div class="scale-ends"><span>Very easy</span><span>Very hard</span></div>
+    <label class="q" for="t1why">What made it easy or hard? <span class="hint">(optional)</span></label>
+    <textarea id="t1why" maxlength="1000"></textarea>
+    <div class="err" id="e4"></div>
+    <div class="row"><span></span><button class="primary" id="b4">Next</button></div>
+  </section>
+
+  <!-- 5. Task 2 -->
+  <section class="card step hidden" data-step="5">
+    <h2>Task 2: who would you ask?</h2>
+    <div class="task">You have a question about <b>your portfolio for your field</b>. <b>Who would you ask?</b></div>
+    <p class="muted small">Answer straight away. No searching this time.</p>
+    <label class="q" for="who">A person or role <span class="hint">(e.g. “my studio professor”, “a CHE career advisor”, “an alum I know”)</span></label>
+    <input type="text" id="who" maxlength="300">
+    <div class="opts" style="margin-top:10px"><label><input type="checkbox" id="dunno">I don’t know who I’d ask</label></div>
+    <label class="q">How sure are you that they’re the right person?</label>
+    <div class="opts scale" id="sure">
+      <label><input type="radio" name="sure" value="1">1</label><label><input type="radio" name="sure" value="2">2</label><label><input type="radio" name="sure" value="3">3</label><label><input type="radio" name="sure" value="4">4</label><label><input type="radio" name="sure" value="5">5</label>
+    </div>
+    <div class="scale-ends"><span>Not sure at all</span><span>Very sure</span></div>
+    <div class="err" id="e5"></div>
+    <div class="row"><span></span><button class="primary" id="b5">Next</button></div>
+  </section>
+
+  <!-- 6. Last question + submit -->
+  <section class="card step hidden" data-step="6">
+    <h2>Last one</h2>
+    <label class="q" for="wish">If you could change one thing about finding career help in your field, what would it be? <span class="hint">(optional)</span></label>
+    <textarea id="wish" maxlength="1000"></textarea>
+    <label class="consent hidden" id="sendRecWrap" style="margin-top:16px"><input type="checkbox" id="sendRec" checked><span>Send my screen recording with my answers. Untick this if anything private showed up on your screen.</span></label>
+    <div class="err" id="e6"></div>
+    <div class="row"><span></span><button class="primary" id="submit">Submit</button></div>
+  </section>
+
+  <!-- 7. Thanks -->
+  <section class="card step hidden" data-step="7">
+    <h1>Thank you!</h1>
+    <p>Your answers were sent to our research team.</p>
+    <p id="recDone" class="hidden">Your screen recording was sent too.</p>
+    <p class="muted small" style="margin-top:18px">You can close this page.</p>
+    <div id="fallback" class="hidden">
+      <p class="small">If you saw an error, please copy the box below and send it to the person who shared this link.</p>
+      <textarea class="copybox" id="copy" readonly></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+// ===== SETUP: paste your Google Apps Script web app URL here =====
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzgnv4Bs66-OKHI32nsgEzkYppXkSzyrYjEQqdIq9pw179hRuo8zV-ZNKfr0-c4h7dl/exec";
+
+const steps = [...document.querySelectorAll('.step')];
+let cur = 0, t0 = null, tick = null, seconds = null, outcome = null;
+const $ = id => document.getElementById(id);
+
+function show(n) {
+  steps.forEach(s => s.classList.toggle('hidden', +s.dataset.step !== n));
+  cur = n;
+  $('bar').style.width = Math.round((n / 7) * 100) + '%';
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.back').forEach(b => b.onclick = () => show(cur - 1));
+const radio = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+$('consent').onchange = e => $('b0').disabled = !e.target.checked;
+$('b0').onclick = () => show(1);
+$('b1').onclick = () => {
+  if (!$('major').value || !$('level').value || !radio('transfer')) { $('e1').textContent = 'Please answer all three.'; return; }
+  $('e1').textContent = ''; show(2);
+};
+let rec = null, recChunks = [], recStream = null, recBlob = null, recStopped = null, recCap = null, recorded = 'no';
+const responseId = 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder);
+if (!canRecord) { $('recOpt').disabled = true; $('recNote').textContent = 'Screen recording isn’t available in this browser (for example on phones). That’s fine, just do the task.'; }
+async function startRecording() {
+  try {
+    recStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
+    const type = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+    rec = new MediaRecorder(recStream, { mimeType: type, videoBitsPerSecond: 300000 });
+    recChunks = [];
+    rec.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    recStopped = new Promise(res => { rec.onstop = () => { recBlob = new Blob(recChunks, { type: 'video/webm' }); res(); }; });
+    recCap = setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 15 * 60 * 1000); // keep files under the upload limit
+    recStream.getVideoTracks()[0].onended = () => { if (rec && rec.state === 'recording') rec.stop(); };
+    rec.start(1000); recorded = 'yes';
+    $('recStatus').textContent = '● Recording your screen';
+  } catch (e) {
+    recorded = 'declined'; $('recStatus').textContent = 'Not recording (sharing was cancelled). That’s fine.';
+  }
+}
+function stopRecording() {
+  clearTimeout(recCap);
+  if (rec && rec.state === 'recording') rec.stop();
+  if (recStream) recStream.getTracks().forEach(tr => tr.stop());
+}
+$('b2').onclick = async () => {
+  if ($('recOpt').checked) await startRecording();
+  t0 = Date.now(); show(3);
+  tick = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    $('clock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }, 250);
+};
+function stopTimer(result) {
+  stopRecording();
+  clearInterval(tick); seconds = Math.round((Date.now() - t0) / 1000); outcome = result;
+  $('t1title').textContent = result === 'found' ? 'What did you find?' : 'Where did you get stuck?';
+  $('foundFields').classList.toggle('hidden', result !== 'found');
+  show(4);
+}
+$('found').onclick = () => stopTimer('found');
+$('gaveup').onclick = () => stopTimer('gave up');
+$('b4').onclick = () => {
+  if (outcome === 'found' && !$('what').value.trim()) { $('e4').textContent = 'Please name what you found.'; return; }
+  if (!radio('hard')) { $('e4').textContent = 'Please rate how hard it was.'; return; }
+  $('e4').textContent = ''; show(5);
+};
+$('dunno').onchange = e => { $('who').disabled = e.target.checked; if (e.target.checked) $('who').value = ''; };
+$('b5').onclick = () => {
+  if (!$('dunno').checked && !$('who').value.trim()) { $('e5').textContent = 'Name a person or role, or tick “I don’t know”.'; return; }
+  if (!$('dunno').checked && !radio('sure')) { $('e5').textContent = 'Please rate how sure you are.'; return; }
+  $('e5').textContent = ''; $('sendRecWrap').classList.toggle('hidden', recorded !== 'yes'); show(6);
+};
+
+$('submit').onclick = async () => {
+  const data = {
+    submitted_at: new Date().toISOString(),
+    response_id: responseId,
+    major: $('major').value,
+    level: $('level').value,
+    transfer: radio('transfer'),
+    task1_outcome: outcome,
+    task1_seconds: seconds,
+    task1_under_5_min: outcome === 'found' && seconds <= 300 ? 'yes' : 'no',
+    task1_found: $('what').value.trim(),
+    task1_first_step: $('firststep').value.trim(),
+    task1_where: [...document.querySelectorAll('#where input:checked')].map(i => i.value).join('; '),
+    task1_difficulty_1to5: radio('hard'),
+    task1_why: $('t1why').value.trim(),
+    task2_who: $('dunno').checked ? "I don't know" : $('who').value.trim(),
+    task2_sure_1to5: $('dunno').checked ? '' : radio('sure'),
+    change_one_thing: $('wish').value.trim(),
+    screen_recorded: recorded === 'yes' && !$('sendRec').checked ? 'yes, not sent' : recorded
+  };
+  $('submit').disabled = true; $('submit').textContent = 'Sending…';
+  $('copy').value = JSON.stringify(data, null, 2);
+  try {
+    if (!SHEET_URL.startsWith('https://script.google.com/')) throw new Error('not set up');
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+  } catch (err) {
+    $('fallback').classList.remove('hidden');
+  }
+  if (recorded === 'yes' && $('sendRec').checked) {
+    $('submit').textContent = 'Sending your recording… please keep this page open';
+    try {
+      await Promise.race([recStopped, new Promise(r => setTimeout(r, 3000))]);
+      if (recBlob && recBlob.size) {
+        const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(recBlob); });
+        await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'recording', response_id: responseId, data: b64 }) });
+        $('recDone').classList.remove('hidden');
+      }
+    } catch (err) { $('fallback').classList.remove('hidden'); }
+  }
+  show(7);
+};
+show(0);
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding career help: a 10-minute task</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+  /* ===== Setup: paste your Google Apps Script web app URL between the quotes in the script below ===== */
+  :root {
+    --ink: #17171a; --paper: #f7f6f1; --card: #fefefb; --muted: #5f5f5a; --line: #dddcd4;
+    --orange: #f26a21; --orange-dark: #c9460a; --lime: #c2cf45; --yellow: #f7cd4f; --pink: #f0c9e0; --sky: #a9cdfa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter Tight', Arial, sans-serif; font-size: 18px; line-height: 1.5; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
+  .progress { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 28px; }
+  .progress > div { height: 100%; width: 0; background: var(--orange); transition: width .3s; }
+  .card { background: var(--card); border-radius: 14px; padding: 32px; box-shadow: 0 2px 10px rgba(23,23,26,.06); }
+  h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 600; }
+  h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 15px; }
+  .task { background: var(--yellow); border-radius: 12px; padding: 20px 22px; margin: 18px 0; font-size: 20px; line-height: 1.45; }
+  .task b { font-weight: 600; }
+  label.q { display: block; font-weight: 600; margin: 22px 0 8px; }
+  .hint { font-weight: 400; color: var(--muted); font-size: 15px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  textarea { min-height: 88px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--orange); }
+  .opts { display: grid; gap: 8px; }
+  .opts label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
+  .opts input { width: 18px; height: 18px; accent-color: var(--orange); }
+  .scale { display: flex; gap: 8px; }
+  .scale label { flex: 1; justify-content: center; padding: 10px 0; }
+  .scale-ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; margin: 20px 0 4px; padding: 14px; background: var(--paper); border-radius: 10px; }
+  .consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--orange); flex-shrink: 0; }
+  .row { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; border: none; border-radius: 999px; padding: 14px 26px; cursor: pointer; }
+  .primary { background: var(--ink); color: var(--card); }
+  .primary:disabled { opacity: .35; cursor: not-allowed; }
+  .ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .go { background: var(--orange); color: var(--ink); }
+  .stop { background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); }
+  .timer { font-size: 72px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-align: center; margin: 10px 0 4px; }
+  .timer-note { text-align: center; }
+  .btns { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+  .err { color: #b3261e; font-size: 15px; margin-top: 12px; min-height: 1em; }
+  .hidden { display: none; }
+  .copybox { width: 100%; min-height: 160px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  @media (max-width: 520px) { .card { padding: 22px; } h1 { font-size: 28px; } .timer { font-size: 56px; } .btns { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="dot"></div>DEA 4590 student research, Cornell</div>
+  <div class="progress"><div id="bar"></div></div>
+
+  <!-- 0. Welcome -->
+  <section class="card step" data-step="0">
+    <h1>How easy is it to find career help for your field?</h1>
+    <p>We’re students in DEA 4590 studying how Human Centered Design students find career help. This takes about 10 minutes.</p>
+    <p>You’ll do two short tasks: find an internship that fits your field, and say who you’d ask about a portfolio question. <b>We’re testing the system, not you.</b> There are no wrong answers, and “I gave up” is a useful answer too.</p>
+    <p class="muted small">We don’t ask for your name or email. Please don’t type names of other students. You can stop at any time by closing this page; nothing is saved until you press Submit at the end.</p>
+    <label class="consent"><input type="checkbox" id="consent"><span>I’m an HCD student (DEA, FDM, Fashion Design or Fiber Science), I’m 18 or older, and I agree to take part.</span></label>
+    <div class="row"><span></span><button class="primary" id="b0" disabled>Start</button></div>
+  </section>
+
+  <!-- 1. About you -->
+  <section class="card step hidden" data-step="1">
+    <h2>A little about you</h2>
+    <p class="muted small">No names, just enough to compare groups.</p>
+    <label class="q" for="major">Major</label>
+    <select id="major">
+      <option value="">Choose one</option>
+      <option>Design + Environmental Analysis (DEA)</option>
+      <option>Fashion Design Management (FDM)</option>
+      <option>Fashion Design</option>
+      <option>Fiber Science</option>
+      <option>Other HCD</option>
+    </select>
+    <label class="q" for="level">Level</label>
+    <select id="level">
+      <option value="">Choose one</option>
+      <option>First-year</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Graduate student</option>
+    </select>
+    <label class="q">Did you transfer into Cornell?</label>
+    <div class="opts" id="transfer">
+      <label><input type="radio" name="transfer" value="Yes">Yes</label>
+      <label><input type="radio" name="transfer" value="No">No</label>
+    </div>
+    <div class="err" id="e1"></div>
+    <div class="row"><button class="ghost back">Back</button><button class="primary" id="b1">Next</button></div>
+  </section>
+
+  <!-- 2. Task 1 brief -->
+  <section class="card step hidden" data-step="2">
+    <h2>Task 1: find an internship</h2>
+    <div class="task">You want a <b>summer internship in your field</b>. Using whatever you’d normally use, find <b>one opportunity that fits you</b> and <b>the first step to apply</b>.</div>
+    <p><b>Use any source you like.</b> There’s no right place to look, and you don’t have to use Cornell sites. Search however you really would: Google, Handshake, LinkedIn, Instagram, a company’s website, your email, texting a friend or professor, anything.</p>
+    <p><b>Don’t feel rushed.</b> The timer is only so we can see how long it normally takes. Take your time and search in another tab or on your phone.</p>
+    <p class="muted small">The timer starts when you press the button. Come back to this tab when you’ve found something, or when you’d normally give up.</p>
+    <div id="recBox">
       <label class="consent"><input type="checkbox" id="recOpt"><span><b>Optional:</b> record my screen while I search, so the team can see where I looked. Your browser will ask what to share; pick the window or tab you’ll search in. Close anything private first. The video stays on your computer until you choose to send it.</span></label>
       <p class="muted small" id="recNote"></p>
     </div>
